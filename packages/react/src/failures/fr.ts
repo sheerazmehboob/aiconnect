@@ -24,8 +24,7 @@ export const frFailures: FailureMessages = {
     conversation_too_long: 'Cette conversation est trop longue pour {account}. Commencez une '
       + 'nouvelle conversation, ou envoyez moins de fichiers.',
     provider_down: '{account} ne répond pas pour le moment. Réessayez dans un instant.',
-    provider_unreachable: '{account} est injoignable. Vérifiez votre connexion internet. Si d\'autres pages '
-      + 's\'ouvrent, ce réseau bloque peut-être {account}, alors réessayez sur un autre réseau.',
+    provider_unreachable: '{account} est injoignable. Vérifiez votre connexion internet, puis réessayez.',
     model_unavailable: '{account} ne propose pas ce modèle. Choisissez un autre modèle pour ce site dans {wallet}.',
     provider_refused: '{account} n\'a pas pu répondre à cette question. Réessayez, ou choisissez un autre compte '
       + 'dans {wallet}.',
@@ -82,3 +81,7 @@ export const frFailures: FailureMessages = {
   },
   generic: 'Une erreur est survenue. Réessayez dans un instant.',
 };
+
+// La phrase de `provider_unreachable` quand le navigateur se dit en ligne (failureMessages.ts).
+export const frUnreachableOnline = '{account} est injoignable depuis ce réseau. Ce réseau le bloque peut-être, '
+  + 'ou n\'a pas accès à internet. Essayez-en un autre, comme le Wi-Fi ou les données mobiles.';
