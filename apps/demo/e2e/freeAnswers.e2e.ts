@@ -1,10 +1,10 @@
 // TensorPass's free answers on a site with its site key, the gateway played: a visitor signed in to nothing gets
 // the free answers with the count left under each, then the invitation to sign in, TensorPass first; a page opened
 // later shows the invitation at once; free answers that end in the middle of an answer show the invitation alone,
-// and the answer ends once the visitor signs in; a network that blocks the gateway says to try another one; a site
-// without a key keeps the connection step; a page that loads its chat on the visitor's click answers the question of
-// that click; a browser a program drives gets no free answer; and a TensorPass account whose week of free answers is
-// used gets the plans.
+// and the answer ends once the visitor signs in; a network that blocks the gateway reads to try another one, and a
+// device with no network to check it; a site without a key keeps the connection step; a page that loads its chat on
+// the visitor's click answers the question of that click; a browser a program drives gets no free answer; and a
+// TensorPass account whose week of free answers is used gets the plans.
 
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
@@ -136,8 +136,8 @@ test.describe('a visitor on a network that blocks TensorPass alone', () => {
     await asVisitorBrowser(page);
     await page.goto(`/?module=inline&siteKey=${SITE_KEY}`);
     await ask(page, 'A calm book');
-    await expect(page.locator('.aic-error p')).toHaveText('TensorPass could not be reached. Check your internet '
-      + 'connection. If other pages open, this network may block TensorPass, so try again on another network.');
+    await expect(page.locator('.aic-error p')).toHaveText('TensorPass could not be reached from this network. The '
+      + 'network may block it, or have no internet. Try another one, such as Wi-Fi or mobile data.');
     expect(await page.evaluate(() => navigator.onLine)).toBe(true);
     await shot(page, 'blocked');
 
@@ -145,6 +145,17 @@ test.describe('a visitor on a network that blocks TensorPass alone', () => {
     await page.getByRole('button', { name: 'Try again' }).click();
     await expect(page.locator('.aic-answer')).toHaveText('Try Piranesi.');
     await expect(page.locator('.aic-error')).toHaveCount(0);
+  });
+
+  test('reads to check the connection once the device itself is offline', async ({ page, context }) => {
+    await playFreeAnswers(context, { left: 3 });
+    await asVisitorBrowser(page);
+    await page.goto(`/?module=inline&siteKey=${SITE_KEY}`);
+    await context.route(`${GATEWAY}/**`, (route) => route.abort('internetdisconnected'));
+    await context.setOffline(true);
+    await ask(page, 'A calm book');
+    await expect(page.locator('.aic-error p')).toHaveText('TensorPass could not be reached. Check your internet '
+      + 'connection, then try again.');
   });
 });
 
