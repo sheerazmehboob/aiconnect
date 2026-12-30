@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { WALLET_FAILURE_CODES, WalletRequestError } from '@tensorpass/aiconnect';
 import type { WalletFailureCode } from '@tensorpass/aiconnect';
 import { builtInMessages, refusalStep } from '../messages.ts';
+import type { Locale } from '../messages.ts';
 import { builtInFailureMessages, failureCopyOf, failureText } from './failureMessages.ts';
 import type { FailureMessages } from './failureMessages.ts';
 
@@ -57,6 +58,23 @@ test('an OpenRouter account with no credit left reads where to add credit, in ev
   for (const [locale, messages] of Object.entries(builtInFailureMessages)) {
     const line = failureText(failure('account_no_credit', 402), { account: 'OpenRouter', host: null, messages });
     assert.match(line, /https:\/\/openrouter\.ai\/settings\/credits/, `${locale}: ${line}`);
+  }
+});
+
+// What each language says for another network, the step a visitor takes where the network blocks the account.
+const ANOTHER_NETWORK: Record<Locale, string> = {
+  en: 'another network', fr: 'un autre réseau', he: 'ברשת אחרת', ar: 'شبكة أخرى', zh: '换一个网络',
+};
+
+test('an account the network does not reach reads as one this network may block, with another network to try, in '
+  + 'every language', () => {
+  assert.equal(failureText(failure('provider_unreachable', 502), { account: 'TensorPass', host: null, messages: en }),
+    'TensorPass could not be reached. Check your internet connection. If other pages open, this network may block '
+    + 'TensorPass, so try again on another network.');
+  for (const [locale, messages] of Object.entries(builtInFailureMessages)) {
+    const line = failureText(failure('provider_unreachable', 502), { account: 'OpenRouter', host: null, messages });
+    assert.ok(line.includes(ANOTHER_NETWORK[locale as Locale]), `${locale}: ${line}`);
+    assert.equal(line.split('OpenRouter').length, 3, `${locale} names the account it blames the network for: ${line}`);
   }
 });
 

@@ -17,7 +17,8 @@ export const zhFailures: FailureMessages = {
     account_limit: '{account} 暂时已达到使用上限。请稍后再试，或在 {wallet} 中选择其他账户。',
     conversation_too_long: '这段对话超出了 {account} 能读取的长度。请开始新的对话，或少发送一些文件。',
     provider_down: '{account} 现在没有响应。请稍后再试。',
-    provider_unreachable: '无法连接 {account}。请检查网络连接，然后再试一次。',
+    provider_unreachable: '无法连接 {account}。请检查网络连接。如果其他网页能打开，可能是当前网络屏蔽了 {account}，'
+      + '请换一个网络再试。',
     model_unavailable: '{account} 不提供这个模型。请在 {wallet} 中为此网站选择其他模型。',
     provider_refused: '{account} 无法回答这个问题。请再试一次，或在 {wallet} 中选择其他账户。',
     answer_interrupted: '回答在结束前中断了。请再问一次以获得完整回答。',

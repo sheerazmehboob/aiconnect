@@ -21,7 +21,8 @@ export const arFailures: FailureMessages = {
       + '{wallet}.',
     conversation_too_long: 'هذه المحادثة أطول مما يستطيع {account} قراءته. ابدأ محادثة جديدة، أو أرسل ملفات أقل.',
     provider_down: '{account} لا يجيب الآن. حاول مرة أخرى بعد قليل.',
-    provider_unreachable: 'تعذّر الوصول إلى {account}. تحقّق من اتصالك بالإنترنت، ثم حاول مرة أخرى.',
+    provider_unreachable: 'تعذّر الوصول إلى {account}. تحقّق من اتصالك بالإنترنت. إذا كانت الصفحات الأخرى '
+      + 'تُفتح، فقد تكون هذه الشبكة تحجب {account}، لذا حاول مرة أخرى عبر شبكة أخرى.',
     model_unavailable: 'لا يوفّر {account} هذا النموذج. اختر نموذجًا آخر لهذا الموقع في {wallet}.',
     provider_refused: 'لم يتمكّن {account} من الإجابة عن هذا السؤال. حاول مرة أخرى، أو اختر حسابًا آخر في {wallet}.',
     answer_interrupted: 'توقفت الإجابة قبل نهايتها. اسأل مرة أخرى للحصول على الإجابة كاملة.',

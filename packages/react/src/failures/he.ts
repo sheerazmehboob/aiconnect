@@ -20,7 +20,8 @@ export const heFailures: FailureMessages = {
     account_limit: '{account} הגיע למגבלת השימוש שלו כרגע. נסו שוב מאוחר יותר, או בחרו חשבון אחר בתוך {wallet}.',
     conversation_too_long: 'השיחה הזו ארוכה ממה ש {account} יכול לקרוא. התחילו שיחה חדשה, או שלחו פחות קבצים.',
     provider_down: '{account} לא עונה כרגע. נסו שוב בעוד רגע.',
-    provider_unreachable: 'אין חיבור אל {account}. בדקו את החיבור לאינטרנט, ואז נסו שוב.',
+    provider_unreachable: 'אין חיבור אל {account}. בדקו את החיבור לאינטרנט. אם דפים אחרים נפתחים, ייתכן '
+      + 'שהרשת הזו חוסמת את {account}, אז נסו שוב ברשת אחרת.',
     model_unavailable: '{account} לא מציע את המודל הזה. בחרו מודל אחר לאתר הזה בתוך {wallet}.',
     provider_refused: '{account} לא הצליח לענות על השאלה הזו. נסו שוב, או בחרו חשבון אחר בתוך {wallet}.',
     answer_interrupted: 'התשובה נעצרה לפני הסוף. שאלו שוב כדי לקבל את התשובה המלאה.',

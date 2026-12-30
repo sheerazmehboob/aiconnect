@@ -22,7 +22,8 @@ export const enFailures: FailureMessages = {
     conversation_too_long: 'This conversation is longer than {account} can read. Start a new conversation, or send '
       + 'fewer files.',
     provider_down: '{account} is not answering right now. Try again in a moment.',
-    provider_unreachable: '{account} could not be reached. Check your internet connection, then try again.',
+    provider_unreachable: '{account} could not be reached. Check your internet connection. If other pages open, '
+      + 'this network may block {account}, so try again on another network.',
     model_unavailable: '{account} does not offer this model. Choose another model for this site in {wallet}.',
     provider_refused: '{account} could not answer this question. Try again, or choose another account in {wallet}.',
     answer_interrupted: 'The answer stopped before the end. Ask again to get the whole answer.',
